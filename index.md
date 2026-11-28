@@ -1,59 +1,39 @@
-# Wearther Gizlilik Politikası
+# Wearther gizlilik politikası
 
-Wearther; hava durumuna ve gardıroba göre günlük kombin önerisi sunan bir uygulamadır.
-Bu politika, hangi verilerin toplandığını, nasıl kullanıldığını ve haklarınızı açıklar.
+28 Kasım 2026
 
-**Son güncelleme:** 2026-05
+Wearther seçtiğiniz şehirdeki hava durumuna, gardırobunuza ve ısı tercihinize göre kıyafet önerir. [Hesap silme talebi](#hesap-silme) uygulamayı kaldırdıktan sonra da kullanılabilir.
 
----
+## Hesap silme
 
-## Toplanan veriler
+Wearther hesabınızı ve ona bağlı verileri silmek için uygulamada **Ayarlar → Hesabı sil** yolunu kullanın. Uygulamaya erişemiyorsanız, hesabınıza bağlı e-posta adresinden **[Wearther hesabımın silinmesini istiyorum](mailto:ahmet866rdf@gmail.com?subject=Wearther%20hesap%20silme%20talebi)** bağlantısıyla talep gönderin. E-posta uygulaması açılmıyorsa aynı talebi ahmet866rdf@gmail.com adresine yazabilirsiniz. Parolanızı veya doğrulama kodunuzu göndermeyin.
 
-| Veri | Amaç | Zorunlu mu? |
-|------|------|------------|
-| E-posta adresi ve kullanıcı kimliği | Hesap yönetimi | Evet |
-| Kullanıcının oluşturduğu gardırop kayıtları | Kombin önerileri | Evet |
-| Kombin geçmişi (ne zaman ne giyildi) | Kıyafet yıkama takibi, öneri iyileştirme | Evet |
-| Konum (GPS veya manuel şehir) | Anlık hava durumu verisi çekmek | Hayır — isteğe bağlı |
+Hesabın size ait olduğu doğrulandıktan sonra oturum açma kaydınız, gardırobunuz, kombin geçmişiniz, profil ayarlarınız, öğrenilen tercihleriniz ve hesabınıza bağlı geri bildirim kayıtlarınız silinir. Cihazdaki yerel verileri Android ayarlarından uygulama depolamasını temizleyerek kaldırabilirsiniz. Kurulumla ilişkili çökme raporlarının saklanma süresi aşağıda açıklanmıştır.
 
-Konum verisi yalnızca hava durumu API'sine koordinat göndermek için kullanılır;
-cihazdaki ham konum kaydedilmez veya üçüncü taraflarla paylaşılmaz.
+## İşlenen veriler
 
----
+| Veri | Kullanım |
+|---|---|
+| E-posta, kullanıcı kimliği ve varsa profil adı | Firebase Authentication ve isteğe bağlı Google ile giriş üzerinden kimlik doğrulama |
+| Kıyafet özellikleri, yıkama durumu, giyim geçmişi ve tercih sinyalleri | Gardırop takibi ve kişisel öneriler |
+| Seçilen şehir, enlem ve boylam | Hava tahmini almak ve sonraki açılışta aynı konumu kullanmak |
+| Dil, görünüm ve sıcaklık tercihleri | Kullanıcının seçimlerini saklamak |
+| İsteğe bağlı geri bildirim, puanlama ve ilgili uygulama bağlamı | Sorunları incelemek ve önerileri iyileştirmek |
+| Çökme izleri, uygulama sürümü, cihazla ilgili teknik bilgiler ve kurulum kimlikleri | Firebase Crashlytics ile çökme nedenlerini incelemek |
 
-## Verilerin kullanımı
+Şehri elle seçebilirsiniz. Konum izni verirseniz Wearther cihazın sağladığı koordinatları kullanır. Seçilen konum profil ayarlarına kaydedilir ve tahmin isteğinde Open-Meteo’ya iletilir. Şehir aramasında arama metni ve seçilen dil de bu hizmete gönderilir.
 
-Toplanan tüm veriler yalnızca uygulama işlevselliği için kullanılır:
-- Oturum açmış kullanıcıya ait gardırop verilerini senkronize etmek
-- Yerel hava durumunu çekmek
-- Kişiselleştirilmiş kombin önerileri üretmek
+## Saklama ve hizmet sağlayıcılar
 
-Veriler başka amaçlarla (reklam, profilleme, üçüncü taraf satışı) kullanılmaz.
+Oturum açtığınızda Cloud Firestore gardırop, kombin geçmişi, ayarlar, tercih ve geri bildirim kayıtlarını hesabınız altında saklar. Son tahmin cihazda önbelleğe alınır. Çevrimdışı geri bildirim bağlantı kurulana kadar cihazda sıraya alınabilir. Demo modunda gardırop ve profil verileri cihazda tutulur.
 
----
+Firebase App Check uygulamadan gelen isteklerin doğrulanmasında kullanılır. Firebase Crashlytics, çökme izlerinin ve ilişkili kurulum kimliklerinin silinme sürecini 90 gün sonra başlatır. [Firebase veri işleme ve saklama bilgileri](https://firebase.google.com/support/privacy)
 
-## Üçüncü taraf hizmetler
+## Kullanım koşulları
+{: #kullanim-kosullari}
 
-- **Firebase Authentication** (Google LLC) — kimlik doğrulama
-- **Cloud Firestore** (Google LLC) — gardırop ve ayar verilerinin bulutta saklanması
-- **Google Sign-In** (Google LLC) — Google hesabıyla giriş seçeneği
-- **Open-Meteo** — konum koordinatından hava durumu verisi çekme (kişisel veri iletilmez)
-
-Firebase ve Google gizlilik politikası: https://policies.google.com/privacy
-
----
-
-## Veri saklama ve silme
-
-- Verileriniz, hesabınız aktif olduğu sürece saklanır.
-- **Hesap silme:** Ayarlar ekranındaki "Hesabı sil" seçeneğiyle tüm kişisel
-  verilerinizi (gardırop, kombin geçmişi, ayarlar) kalıcı olarak silebilirsiniz.
-- Tek tek kıyafet kayıtlarını Gardırop ekranından istediğiniz zaman silebilirsiniz.
-
----
+Wearther kombin önerilerini gardırobunuza eklediğiniz bilgiler ve Open-Meteo hava tahminleriyle oluşturur. Tahminler güncellenebilir. Özellikle çevrimdışıyken hava bilgisinin tarihini kontrol edin. [Hava verisi sağlayıcısı](https://open-meteo.com/)
 
 ## İletişim
 
-Gizlilik politikasıyla ilgili sorularınız için: **ahmet866rdf@gmail.com**
-
----
+Wearther ile ilgili gizlilik soruları için [geliştiriciye e-posta gönderin](mailto:ahmet866rdf@gmail.com).
